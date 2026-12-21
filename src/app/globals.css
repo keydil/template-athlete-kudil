@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+:root {
+  /* Core Brand Palette — ubah di sini kalau nanti mau re-theme ke warna kopi */
+  --color-white: #ffffff;
+  --color-black: #171717;
+  --color-navy-dark: #031126;
+  --color-navy-light: #071834;
+  --color-navy-subtitle: #09285c;
+
+  /* Accent & CTA Colors */
+  --color-purple: #cb94e6;
+  --color-purple-light: #e2a4ff;
+  --color-sky-blue: #5fd2ed;
+  --color-fucsia: #ff017e;
+  --color-yellow-light: #ffc859;
+  --color-event-future: #9563ad;
+  --color-beige: #e0dcc7;
+
+  /* Discipline / Category Colors (bisa diubah ke Espresso / Manual Brew / Cold Brew) */
+  --color-discipline-boulder: #c98000;
+  --color-discipline-lead: #008291;
+  --color-discipline-speed: #e60042;
+
+  /* Greyscale */
+  --color-off-white: #f3f6f9;
+  --color-pale-grey: #d7e1ec;
+  --color-light-grey: #9aabc0;
+  --color-dark-grey: #2a3746;
+  --color-grey: #7e7e7e;
+  --color-card-date: #4d4d4d;
+  --color-divider: #e6e6e6;
+
+  /* Typography & Layout */
+  --header-height: 100px;
+  --font-content: "General Sans", "Segoe UI", "Arial", sans-serif;
+}
+
+@theme inline {
+  --color-navy-dark: var(--color-navy-dark);
+  --color-navy-light: var(--color-navy-light);
+  --color-navy-subtitle: var(--color-navy-subtitle);
+  --color-purple: var(--color-purple);
+  --color-purple-light: var(--color-purple-light);
+  --color-sky-blue: var(--color-sky-blue);
+  --color-fucsia: var(--color-fucsia);
+  --color-yellow-light: var(--color-yellow-light);
+  --color-event-future: var(--color-event-future);
+  --color-beige: var(--color-beige);
+  --color-boulder: var(--color-discipline-boulder);
+  --color-lead: var(--color-discipline-lead);
+  --color-speed: var(--color-discipline-speed);
+  --color-off-white: var(--color-off-white);
+  --color-pale-grey: var(--color-pale-grey);
+  --color-light-grey: var(--color-light-grey);
+  --color-dark-grey: var(--color-dark-grey);
+  --color-grey: var(--color-grey);
+  --color-card-date: var(--color-card-date);
+  --font-sans: var(--font-content);
+}
+
+html {
+  background-color: var(--color-white);
+  color: var(--color-black);
+  font-family: var(--font-content);
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--color-white);
+  color: var(--color-black);
+  font-family: var(--font-content);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Global World Climbing container (max-width: 1584px, px-4 md:px-6 lg:px-12) */
+.wc-container {
+  width: 100%;
+  max-width: 1584px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@media (min-width: 768px) {
+  .wc-container {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .wc-container {
+    padding-left: 3rem;
+    padding-right: 3rem;
+  }
+}
+
+/* Signature World Climbing Diagonal Clip-Paths */
+.wc-hero-clip {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 3vw), 0 100%);
+}
+
+.wc-cutter-bottom {
+  clip-path: polygon(0 0, 100% 0, 100% 93.3%, 0 100%);
+}
+
+.wc-cutter-right {
+  clip-path: polygon(0 0, 100% 0, 94.7% 100%, 0 100%);
+}
+
+/* Right-bleed carousel clip */
+.wc-overflow-right {
+  clip-path: inset(-100vw -100vw -100vw 0);
+}
+
+/* Hide scrollbars cleanly for horizontal tracks */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Slanted -45deg mini accent bar under hero news cards */
+.wc-slant-bar {
+  display: block;
+  height: 4px;
+  width: 4rem;
+  transform: skewX(-45deg);
+}
